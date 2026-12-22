@@ -1,0 +1,13 @@
+{
+  "name": "sudoku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A sudoku that grades puzzles by the techniques they need and explains every hint.",
+  "scripts": {
+    "test": "node --test test/sudoku.test.js",
+    "pack": "node scripts/build-pack.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

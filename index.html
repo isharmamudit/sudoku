@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sudoku — graded by technique, not clue count</title>
+<meta name="description" content="A sudoku that grades every puzzle by the techniques needed to solve it, and explains each hint instead of revealing the answer." />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235E5CE6'/><g fill='%23fff'><rect x='7' y='7' width='5' height='5' rx='1.2'/><rect x='14' y='7' width='5' height='5' rx='1.2' opacity='.45'/><rect x='21' y='7' width='4' height='5' rx='1.2' opacity='.45'/><rect x='7' y='14' width='5' height='5' rx='1.2' opacity='.45'/><rect x='14' y='14' width='5' height='5' rx='1.2'/><rect x='21' y='14' width='4' height='5' rx='1.2' opacity='.45'/><rect x='7' y='21' width='5' height='4' rx='1.2' opacity='.45'/><rect x='14' y='21' width='5' height='4' rx='1.2' opacity='.45'/><rect x='21' y='21' width='4' height='4' rx='1.2'/></g></svg>" />
+</head>
+<body>
+
+<header>
+  <h1>Sudoku</h1>
+  <p class="lede">Graded by the techniques a puzzle needs — not by how many clues it has.</p>
+</header>
+
+<main>
+  <section class="play">
+    <div class="meta">
+      <div class="meta-item"><span class="k">Puzzle</span><span class="v" id="puzzle-label">—</span></div>
+      <div class="meta-item"><span class="k">Level</span><span class="v" id="level-label">—</span></div>
+      <div class="meta-item"><span class="k">Time</span><span class="v" id="timer">0:00</span></div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Sudoku grid"></div>
+      <div id="done" class="done" hidden>
+        <div class="done-inner">
+          <p class="done-title">Solved</p>
+          <p class="done-sub" id="done-sub"></p>
+          <button id="done-next" class="btn primary">Next puzzle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pad" id="pad" role="group" aria-label="Number pad"></div>
+
+    <div class="actions">
+      <button id="notes" class="btn" aria-pressed="false">
+        Notes <span class="chip" id="notes-state">off</span>
+      </button>
+      <button id="undo" class="btn">Undo</button>
+      <button id="erase" class="btn">Erase</button>
+      <button id="hint" class="btn accent">Hint</button>
+    </div>
+
+    <div id="explain" class="explain" hidden>
+      <div class="explain-head">
+        <span class="badge" id="explain-technique">—</span>
+        <button id="explain-close" class="link" aria-label="Dismiss hint">Dismiss</button>
+      </div>
+      <p id="explain-reason"></p>
+      <p class="explain-detail" id="explain-detail"></p>
+      <button id="explain-apply" class="btn small">Apply this step</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>New puzzle</h2>
+      <div class="levels" id="levels"></div>
+      <button id="daily" class="btn wide">Today's puzzle</button>
+    </div>
+
+    <div class="panel">
+      <h2>How this is graded</h2>
+      <p class="note" id="level-blurb">—</p>
+      <p class="note subtle">
+        Difficulty here is the hardest technique you need, worked out by solving
+        each puzzle the way a person would. Clue count is the usual measure and
+        it does not work: across the 130 puzzles shipped here, every level
+        averages about 27 clues.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>Keys</h2>
+      <ul class="keys">
+        <li><kbd>1</kbd>–<kbd>9</kbd> place a digit</li>
+        <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move</li>
+        <li><kbd>N</kbd> notes · <kbd>H</kbd> hint</li>
+        <li><kbd>U</kbd> undo · <kbd>⌫</kbd> erase</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>
+    Day 7 of a 365-day build streak ·
+    <a href="https://github.com/isharmamudit/sudoku">source</a>
+  </p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
